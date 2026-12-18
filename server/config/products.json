@@ -1,0 +1,135 @@
+{
+  "_help": [
+    "EDIT THIS FILE to match your database. Nothing here is read from the data itself.",
+    "products[].collections: exact names, or 'regex:<pattern>' (e.g. 'regex:^serein_'), or ['*'] for all collections.",
+    "products[].db: database name for THIS product (falls back to DB_NAME). products[].uriEnv: name of the env variable in server/.env holding this product's connection string (falls back to MONGO_URI). Use it when a product is on a different cluster/server.",
+    "products[].scope: optional {field, value}. Use when several products share a collection and a field (e.g. 'product' or 'appId') tells them apart. Applied only to collections that have that field.",
+    "exclusionRules[]: each rule becomes a checkbox in the dashboard. A record is excluded when ANY listed field matches. Fields a collection does not have are skipped.",
+    "rule.type 'regex': field value matches pattern (flags default 'i'). rule.type 'in': field value is one of values.",
+    "default: true means the rule is ON when the dashboard opens.",
+    "protectedCollections: collections whose field VALUES are never shown (counts, trends and completeness still work). Any new collection not listed here is still included automatically, and free-text or high-variety fields in it are masked automatically."
+  ],
+  "products": [
+    {
+      "id": "sereinsoul",
+      "name": "SereinSoul",
+      "uriEnv": "MONGO_URI_SEREINSOUL",
+      "db": "flowise",
+      "collections": [
+        "analytics_active_users",
+        "analytics_events",
+        "session_analytics",
+        "buddy_session_analytics",
+        "organization_engagement",
+        "campaigns",
+        "features",
+        "organizations",
+        "sub_organizations",
+        "echo_sessions",
+        "study_sessions",
+        "users"
+      ],
+      "business": {
+        "signupCollection": "users",
+        "signupUserField": "ssId",
+        "activityUserField": "userId",
+        "activityCollections": [
+          "analytics_events",
+          "session_analytics",
+          "study_sessions",
+          "buddy_session_analytics",
+          "echo_sessions"
+        ],
+        "userIdRegex": "^ss_"
+      }
+    },
+    {
+      "id": "mood-checkin",
+      "name": "Mood Check-in",
+      "uriEnv": "MONGO_URI_EVENT_MOOD",
+      "db": "mood-cheek-in",
+      "collections": [
+        "*"
+      ]
+    }
+  ],
+  "exclusionRules": [
+    {
+      "id": "internal-users",
+      "label": "Internal / team accounts",
+      "description": "Any email containing zenturiotech or sereinsoul, on any domain (for example name.zenturiotech@gmail.com)",
+      "type": "regex",
+      "fields": [
+        "email",
+        "userEmail",
+        "user_email",
+        "emailAddress",
+        "contactEmail",
+        "user.email"
+      ],
+      "pattern": "zenturiotech|sereinsoul",
+      "default": true
+    },
+    {
+      "id": "internal-orgs",
+      "label": "Internal organizations",
+      "description": "Organization IDs used only for internal testing or demos",
+      "type": "in",
+      "fields": [
+        "orgId",
+        "organizationId",
+        "organization"
+      ],
+      "values": [
+        "ORG-006"
+      ],
+      "default": false
+    },
+    {
+      "id": "test-records",
+      "label": "Test / dummy records",
+      "description": "Names, titles, emails or IDs containing test, dummy or demo as a separate word (test_user, Demo account, qa-test@x.com). Words like contest or latest are not matched.",
+      "type": "regex",
+      "fields": [
+        "name",
+        "fullName",
+        "firstName",
+        "lastName",
+        "userName",
+        "username",
+        "displayName",
+        "title",
+        "label",
+        "orgName",
+        "organizationName",
+        "campaignId",
+        "campaignName",
+        "email",
+        "userEmail",
+        "user_email",
+        "emailAddress",
+        "contactEmail",
+        "user.email"
+      ],
+      "pattern": "(^|[^a-z])(test|tests|testing|tester|dummy|demo|asdf)([^a-z]|$)|^(sample|temp)([^a-z]|$)|^CAMP-TEST",
+      "default": true
+    },
+    {
+      "id": "test-user-ids",
+      "label": "Known test user IDs",
+      "description": "Specific user IDs you list here",
+      "type": "in",
+      "fields": [
+        "userId",
+        "user_id",
+        "uid"
+      ],
+      "values": [],
+      "default": true
+    }
+  ],
+  "protectedCollections": [
+    "regex:^(chat_messages|diary|journal|clinical_sessions|stress_results|user_risk_assessments|daily_phenotyping_snapshots|energy_map|vision_boards|inner_circle|ripples|smart_calendar_checkins|daily_tracker|users|user_profile|bookings|therapists|therapist_settings|auditLogs|global_configs|custom_voices|user_voice_preferences|seri_insights_cache)$",
+    "regex:^(interconnect_|self_care_|cycle_|user_cycle_|little_me_|conquer_discover_|payment_)"
+  ]
+}

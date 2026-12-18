@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Calibri, 'Segoe UI', Arial, sans-serif; color: #1c2430; background: #f4f6f9; }
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 270px; background: #1F3A5F; color: #fff; padding: 16px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 8px; }
+.sidebar h2 { margin: 0 0 6px; font-size: 18px; }
+.sidebar input { padding: 8px; border-radius: 6px; border: 0; }
+.navlist { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.nav { background: transparent; color: #dbe4f0; border: 0; text-align: left; padding: 7px 10px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.nav:hover, .nav.active { background: #2E7D5B; color: #fff; }
+.nav .muted { color: inherit; opacity: .7; }
+.main { flex: 1; padding: 24px 32px; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+h1 { margin: 0 0 16px; color: #1F3A5F; font-size: 26px; }
+h3 { margin: 0 0 12px; color: #2E7D5B; }
+button { cursor: pointer; }
+.head button { background: #1F3A5F; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 4px; }
+.kpi span { color: #667; font-size: 13px; }
+.kpi b { font-size: 26px; color: #1F3A5F; }
+.kpi b.small { font-size: 15px; }
+.card { background: #fff; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #1F3A5F; color: #fff; text-align: left; padding: 8px; }
+td { padding: 7px 8px; border-bottom: 1px solid #e5e9ef; }
+tr.click { cursor: pointer; }
+tr.click:hover { background: #eef3f9; }
+.bad { color: #C0392B; font-weight: 600; }
+.muted { color: #778; }
+.error { background: #fdecea; color: #a12; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+.controls { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.controls label { display: flex; flex-direction: column; font-size: 12px; color: #556; gap: 3px; }
+.controls select { padding: 6px; border-radius: 6px; border: 1px solid #c8d0da; min-width: 140px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
+li { margin-bottom: 6px; }
+@media (max-width: 900px) { .layout { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; } .two { grid-template-columns: 1fr; } }
+@media print { .no-print { display: none !important; } body { background: #fff; } .main { padding: 0; } .card, .kpi { box-shadow: none; border: 1px solid #ddd; } }
+.side-label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; opacity: .7; margin-top: 4px; }
+.sidebar select { padding: 8px; border-radius: 6px; border: 0; }
+.rules { display: flex; flex-direction: column; gap: 4px; }
+.rule { font-size: 13px; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.banner { background: #eaf4ef; border-left: 4px solid #2E7D5B; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 14px; }
+code { background: #eef1f5; padding: 1px 5px; border-radius: 4px; }
+@media print { .banner { border: 1px solid #ccc; } }
+.actions { display: flex; gap: 8px; }
+.btn { background: #2E7D5B; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 14px; }
+.btn.ghost { background: #fff; color: #1F3A5F; border: 1px solid #1F3A5F; }
+.btn.disabled { opacity: .45; pointer-events: none; }
+.preview { width: 100%; height: 80vh; border: 1px solid #c8d0da; border-radius: 8px; background: #fff; }
+.preview.dim { opacity: .5; }
+.nav.report { background: #2E7D5B; color: #fff; font-weight: 600; margin-bottom: 4px; }
+.small-note { font-size: 12px; }
+.demo-ribbon { background: #fff4d6; border: 1px solid #e6c35c; color: #6b5200; padding: 8px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }

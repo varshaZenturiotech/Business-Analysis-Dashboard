@@ -1,0 +1,28 @@
+{
+  "name": "bi-dashboard-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "demo": "node index.js --demo",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "csv-parser": "^3.2.1",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mingo": "^7.2.6",
+    "mongodb": "^6.8.0",
+    "multer": "^2.5.0",
+    "nedb-promises": "^6.2.4",
+    "pdfkit": "^0.15.0",
+    "sift": "^17.1.4"
+  }
+}

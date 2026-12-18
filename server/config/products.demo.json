@@ -1,0 +1,93 @@
+{
+  "_help": [
+    "DEMO CONFIG: used by `npm run demo`. Reads built-in dummy data, no database needed."
+  ],
+  "products": [
+    {
+      "id": "sereinsoul",
+      "name": "SereinSoul",
+      "db": "sereinsoul_demo",
+      "collections": [
+        "*"
+      ]
+    },
+    {
+      "id": "ai-maveli",
+      "name": "AI Maveli",
+      "db": "maveli_demo",
+      "collections": [
+        "*"
+      ]
+    },
+    {
+      "id": "partner-portal",
+      "name": "Partner Portal",
+      "db": "portal_demo",
+      "collections": [
+        "*"
+      ]
+    }
+  ],
+  "exclusionRules": [
+    {
+      "id": "internal-users",
+      "label": "Internal / team accounts",
+      "description": "Staff, developer and company-domain accounts",
+      "type": "regex",
+      "fields": [
+        "email",
+        "userEmail",
+        "user.email"
+      ],
+      "pattern": "@(zenturiotech|sereinsoul)\\.(com|in)$",
+      "default": true
+    },
+    {
+      "id": "internal-orgs",
+      "label": "Internal organizations",
+      "description": "Organization IDs used only for internal testing or demos",
+      "type": "in",
+      "fields": [
+        "orgId",
+        "organizationId",
+        "organization"
+      ],
+      "values": [
+        "ORG-006"
+      ],
+      "default": false
+    },
+    {
+      "id": "test-records",
+      "label": "Test / dummy records",
+      "description": "Names, titles or IDs that look like test data (test, demo, dummy, asdf)",
+      "type": "regex",
+      "fields": [
+        "name",
+        "title",
+        "campaignId",
+        "userName",
+        "username",
+        "label"
+      ],
+      "pattern": "^(test|demo|dummy|asdf|sample|temp)|^CAMP-TEST",
+      "default": true
+    },
+    {
+      "id": "test-user-ids",
+      "label": "Known test user IDs",
+      "description": "Specific user IDs you list here",
+      "type": "in",
+      "fields": [
+        "userId",
+        "user_id",
+        "uid"
+      ],
+      "values": [
+        "u_test_01",
+        "u_test_02"
+      ],
+      "default": true
+    }
+  ]
+}
